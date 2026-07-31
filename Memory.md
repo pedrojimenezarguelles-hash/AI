@@ -1,0 +1,107 @@
+# Memory — contexto persistente del repo AI
+
+Este archivo guarda lo que sabemos del dominio, el historial de decisiones y los
+pendientes de cada proyecto, para que una nueva sesión de Claude no tenga que
+redescubrirlo leyendo todo el código. `CLAUDE.md` explica *cómo* trabajar en el repo;
+este archivo explica *qué* sabemos y *por qué* las cosas están como están.
+
+Convención: cada entrada nueva se agrega arriba de su sección con fecha, para que el
+archivo funcione como bitácora y no solo como snapshot. Si algo deja de ser cierto,
+no lo borres — táchalo o anota que quedó obsoleto y por qué.
+
+---
+
+## 2026-07-31 — Consolidación de proyectos en un monorepo
+
+Hasta esta fecha existían 4 repos separados en GitHub:
+`AI` (vacío), `dashboard-inversiones`, `seguimiento-inversiones`, `seguimiento-colegio`.
+Se decidió unirlos en un único monorepo (`AI`) para tener un solo `CLAUDE.md`/`Memory.md`
+y dejar de mantener contexto duplicado entre proyectos. Detalles de la decisión:
+
+- `dashboard-inversiones` y `seguimiento-inversiones` resultaron ser dos
+  implementaciones del mismo dashboard de inversiones. Se comparó:
+  - Fecha de último push: `dashboard-inversiones` (2026-04-26) es posterior a
+    `seguimiento-inversiones` (2026-03-25).
+  - `dashboard-inversiones` usa `yfinance` para el tipo de cambio (cotización en vivo)
+    y autenticación Fintual por cookie de sesión (más simple que usuario/password).
+    Tiene layout `centered` y tema visual más cuidado (`page_title="Inversiones · Perico"`).
+  - Conclusión: `dashboard-inversiones` es la versión vigente. Se movió tal cual a
+    `dashboard-inversiones/` en el monorepo. `seguimiento-inversiones` se movió a
+    `_archive/seguimiento-inversiones/` como referencia histórica, sin seguir
+    desarrollándose.
+- Los tres repos originales en GitHub se marcaron con un aviso (README/NOTICE)
+  apuntando a este monorepo, pero **no se borraron** — el borrado de repos no está
+  entre las herramientas disponibles para el agente, y de todas formas no se pidió.
+- No se fusionó el historial de git de los 3 repos (habría requerido
+  `git subtree`/reescritura de historia); se copió el estado actual de los archivos.
+  Si en algún momento se necesita el historial completo de commits de un proyecto,
+  está disponible en su repo original de GitHub aunque ya no se desarrolle ahí.
+
+### Cosas que NO se conocen con certeza y conviene confirmar con el usuario
+
+- Quién es "Perico" en `page_title="Inversiones · Perico"` (¿apodo del usuario, de un
+  hijo/a, mascota?) — no hay información en el código para confirmarlo, no se asumió nada.
+- Por qué `dashboard-inversiones/` tiene dos archivos de tema (`config.toml` en la raíz
+  del proyecto, con tema oscuro, y `.streamlit/config.toml`, con tema claro — este
+  último es el que Streamlit realmente usa). Podría ser un archivo de prueba olvidado.
+- Si sigue siendo necesario mantener `_archive/seguimiento-inversiones/` a largo plazo,
+  o si se puede borrar una vez que se confirme que nada de esa versión hace falta.
+
+---
+
+## `dashboard-inversiones/` — dominio
+
+- Objetivo: ver en un solo lugar el patrimonio invertido en 3 fuentes distintas:
+  - **Fintual** (plataforma chilena de fondos indexados) — fondos + posición en acciones.
+  - **Falabella** — acciones directas, en CLP.
+  - **IBKR** (Interactive Brokers) — ETFs UCITS, vía IBKR Flex Query (no la API de
+    trading normal — usa reportes "Flex" configurados en la cuenta IBKR).
+- Todo se normaliza a USD para comparar, con CLP y EUR como monedas de referencia
+  adicionales. El tipo de cambio se obtiene en vivo de Yahoo Finance
+  (`USDCLP=X`, `EURUSD=X`), con fallback a valores fijos aproximados si la consulta falla
+  (ver `fetchers.py::get_fx_rates`) — si el fallback se activa seguido, probablemente
+  yfinance esté teniendo rate-limiting; no es un bug del código en sí.
+- `INVEST_INIT_USD = {"Acciones": 5_613.0}` en `app.py` es un valor base/de referencia
+  hardcodeado (posiblemente el capital inicial invertido en acciones) — si cambia el
+  monto invertido real, hay que actualizar esta constante a mano; no se lee de secrets.
+- Historial de patrimonio: se guarda localmente en `history.json` vía `history.py`.
+  **Limitación conocida y no resuelta**: en Streamlit Cloud el filesystem es efímero,
+  así que el historial se pierde en cada redeploy salvo que se commitee `history.json`
+  al repo manualmente o se migre a un store externo (Gist, DB, etc.). Es un TODO
+  abierto, no una decisión de diseño definitiva.
+
+## `seguimiento-colegio/` — dominio
+
+- Objetivo: reducir la carga de leer correos del colegio a mano. Lee los correos con
+  la etiqueta configurada en `GMAIL_LABEL` (por defecto pensado como `colegio`) y usa
+  Claude (Anthropic API) para resumirlos.
+- `DAUGHTERS_NAMES` en `.env` sugiere que el usuario tiene hijas en el colegio del que
+  se leen los correos — se usa para que los resúmenes/planes generados por Claude las
+  mencionen por nombre en vez de en genérico. No se conoce el valor real (no está en
+  el repo, solo en `.env.example` como placeholder).
+- Requiere credenciales OAuth de Gmail (`credentials.json`, descargado manualmente
+  desde Google Cloud Console) y una API key de Anthropic. Ninguna de las dos vive en
+  el repo (están en `.gitignore`), hay que volver a configurarlas si se clona en un
+  entorno nuevo.
+- Sin scheduler propio: `daily`/`weekly` son comandos manuales. Si el usuario quiere
+  que corran solos (cron, GitHub Action, etc.) es una mejora futura, no algo que ya
+  exista.
+
+## `_archive/seguimiento-inversiones/` — por qué se archivó
+
+Ver la entrada del 2026-07-31 arriba. Se mantiene solo por si hace falta recuperar el
+fallback de tipo de cambio vía `frankfurter.app` (API gratuita sin key, alternativa a
+yfinance) o la lógica de autenticación Fintual por email/password, en caso de que la
+autenticación por cookie deje de funcionar en `dashboard-inversiones/`.
+
+---
+
+## Pendientes / ideas abiertas (no comprometidas, solo registradas)
+
+- [ ] Resolver la persistencia de `history.json` en `dashboard-inversiones/` más allá
+      del filesystem efímero de Streamlit Cloud.
+- [ ] Confirmar y limpiar el `config.toml` duplicado/no usado en `dashboard-inversiones/`.
+- [ ] Evaluar si automatizar `seguimiento-colegio/` (cron o GitHub Action) tiene sentido.
+- [ ] Decidir si `_archive/seguimiento-inversiones/` se puede eliminar en el futuro.
+- [ ] Si se agregan más proyectos a este monorepo, mantener el mismo patrón: carpeta
+      propia + sección en `CLAUDE.md` + entrada aquí con la decisión/contexto detrás.
