@@ -11,6 +11,39 @@ no lo borres — táchalo o anota que quedó obsoleto y por qué.
 
 ---
 
+## 2026-12-01 — Universidad en España para Covadonga (curso 2027/28)
+
+Contexto personal, no es un proyecto de código. Covadonga (hija, nacionalidad española)
+egresó de 4º medio en Chile (Colegio Los Alerces); Licencia de Enseñanza Media fechada
+el 2026-11-09. Objetivo: estudiar un grado en España desde 2027/28. Interés actual:
+Farmacia en la Universidad de Navarra.
+
+- **Vía de acceso**: homologación del título al Bachiller español (Ministerio de
+  Educación de España) + PCE de UNEDasiss para las públicas de Madrid. Las privadas
+  (Navarra, ICADE, CUNEF, UFV, IE, CEU) admiten con prueba propia y notas del colegio.
+- **Link para apostillar** (lo pasó el usuario): en este portal se piden directamente
+  el certificado y su apostilla:
+  https://portal-certificados.mineduc.cl/certificados-portal/apostilla/busqueda-certificados
+  - Documentos a apostillar: Licencia de Enseñanza Media 2026 + certificados anuales
+    de 1º a 4º medio (2023–2026). Concentración de Notas: opcional.
+  - 2026-12-01: la apostilla digital falló con "Tiempo de espera agotado" (el servicio
+    del Ministerio de Relaciones Exteriores no respondió). El usuario reintenta al día
+    siguiente. Si sigue fallando: Ayuda Mineduc 600 600 2626 u oficina presencial.
+- **Navarra**: primer plazo de admisión hasta el 2026-12-09. Contacto de admisión
+  admision@unav.es / +34 948 425 614; Facultad de Farmacia +34 948 425 647.
+  La solicitud online se puede enviar con los pasos 1–4 sin adjuntar documentos.
+- Documentos escaneados (licencia y notas) guardados localmente en `contexto/`, que
+  está en `.gitignore`: nunca commitear documentos personales de Covadonga.
+
+Pendientes:
+- [ ] Apostillar los 5 documentos (reintentar con el link de arriba).
+- [ ] Enviar la solicitud a Navarra (Farmacia, quizá también Farmacia + Nutrición)
+      antes del 9-dic y preguntar a admision@unav.es si cuenta sin documentos.
+- [ ] Pedir la homologación al Ministerio de España con los documentos apostillados.
+- [ ] Elegir las PCE (inscripción en UNEDasiss ~marzo–abril 2027).
+
+---
+
 ## 2026-07-31 — Consolidación de proyectos en un monorepo
 
 Hasta esta fecha existían 4 repos separados en GitHub:
