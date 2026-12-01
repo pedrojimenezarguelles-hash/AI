@@ -20,3 +20,6 @@ env/
 secrets.toml
 credentials.json
 token.json
+
+# Documentos personales (notas, títulos): nunca commitear
+contexto/
