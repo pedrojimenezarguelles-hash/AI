@@ -35,8 +35,20 @@ Farmacia en la Universidad de Navarra.
 - Documentos escaneados (licencia y notas) guardados localmente en `contexto/`, que
   está en `.gitignore`: nunca commitear documentos personales de Covadonga.
 
+- **2026-12-01 — respuesta de Navarra** (Mª José Calvimontes, delegada de Admisión
+  en Chile, chile@unav.es): solicitud en miportal.unav.edu; nota = 60 % notas de
+  III medio + 40 % prueba de admisión online; 1–2 cartas de recomendación (pueden
+  llegar después); pago de 100 € (coste total); entrevista online con ella tras el
+  pago. Todo antes del 9-dic (si no, plazo de marzo). Homologación y apostilla NO
+  hacen falta para postular, solo después de la admisión. Sirven las notas del
+  colegio o las del Mineduc. Estudio de coste y becas: solo descuentos parciales.
+
 Pendientes:
-- [ ] Apostillar los 5 documentos (reintentar con el link de arriba).
+- [ ] Navarra antes del 9-dic: cuenta en miportal.unav.edu, solicitud, notas de
+      III medio, pago de 100 €, estudio de coste y becas, pedir cartas de
+      recomendación, entrevista online.
+- [ ] Apostillar los 5 documentos (reintentar con el link de arriba). Ya no urge
+      para Navarra; sí para la homologación.
 - [ ] Enviar la solicitud a Navarra (Farmacia, quizá también Farmacia + Nutrición)
       antes del 9-dic y preguntar a admision@unav.es si cuenta sin documentos.
 - [ ] Pedir la homologación al Ministerio de España con los documentos apostillados.
