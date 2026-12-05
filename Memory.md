@@ -43,7 +43,15 @@ Farmacia en la Universidad de Navarra.
   hacen falta para postular, solo después de la admisión. Sirven las notas del
   colegio o las del Mineduc. Estudio de coste y becas: solo descuentos parciales.
 
+- 2026-12-05: el usuario envió a Mª José (en el hilo "Farmacia UNAV") preguntas
+  sobre cómo declarar los ingresos de los padres (residen en España) en el estudio
+  de becas, y sobre la fecha y hora de la prueba online y de la entrevista. Según la
+  tabla de plazos, la prueba del plazo de diciembre sería el 12-dic (sin confirmar).
+  Texto de motivación (~1.970 caracteres) redactado: Universidad primero, después
+  la carrera (familia con dos farmacias; tres primas en la UNAV).
+
 Pendientes:
+- [ ] Esperar la respuesta de Mª José; si no contesta antes del 9-dic, WhatsApp.
 - [ ] Navarra antes del 9-dic: cuenta en miportal.unav.edu, solicitud, notas de
       III medio, pago de 100 €, estudio de coste y becas, pedir cartas de
       recomendación, entrevista online.
